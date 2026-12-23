@@ -1,0 +1,195 @@
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Page geometry: a 12-column sheet with generous outer margins. */
+    --margin: clamp(1.25rem, 0.4rem + 4.2vw, 6rem);
+    --gutter: clamp(1rem, 0.6rem + 1.2vw, 2rem);
+    --sheet: 110rem;
+    --section-y: clamp(5rem, 3.4rem + 7.4vw, 11rem);
+    --header-h: 4rem;
+
+    /* Ground and ink. Each section sets data-tone and everything inside follows. */
+    --ground: var(--color-noir);
+    --ink: var(--color-ivory);
+    --ink-soft: var(--color-ivory-dim);
+    --accent: var(--color-gold);
+    --rule: color-mix(in srgb, var(--color-gold) 30%, transparent);
+    --rule-soft: color-mix(in srgb, var(--color-ivory) 14%, transparent);
+    --mount: var(--color-walnut);
+    --tick: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    --stamp: color-mix(in srgb, var(--color-gold) 16%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-h: 4.75rem;
+    }
+  }
+
+  [data-tone] {
+    background-color: var(--ground);
+    color: var(--ink);
+  }
+
+  [data-tone='noir'] {
+    --ground: var(--color-noir);
+    --ink: var(--color-ivory);
+    --ink-soft: var(--color-ivory-dim);
+    --accent: var(--color-gold);
+    --rule: color-mix(in srgb, var(--color-gold) 30%, transparent);
+    --rule-soft: color-mix(in srgb, var(--color-ivory) 14%, transparent);
+    --mount: var(--color-walnut);
+    --tick: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    --stamp: color-mix(in srgb, var(--color-gold) 16%, transparent);
+  }
+
+  [data-tone='walnut'] {
+    --ground: var(--color-walnut);
+    --ink: var(--color-ivory);
+    --ink-soft: #c6bcab;
+    --accent: var(--color-gold);
+    --rule: color-mix(in srgb, var(--color-gold) 32%, transparent);
+    --rule-soft: color-mix(in srgb, var(--color-ivory) 14%, transparent);
+    --mount: var(--color-noir);
+    --tick: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    --stamp: color-mix(in srgb, var(--color-gold) 14%, transparent);
+  }
+
+  [data-tone='ivory'] {
+    color-scheme: light;
+    --ground: var(--color-ivory);
+    --ink: var(--color-ink);
+    --ink-soft: var(--color-ink-soft);
+    --accent: var(--color-brass);
+    --rule: color-mix(in srgb, var(--color-ink) 24%, transparent);
+    --rule-soft: color-mix(in srgb, var(--color-ink) 11%, transparent);
+    --mount: var(--color-paper);
+    --tick: color-mix(in srgb, var(--color-ink) 42%, transparent);
+    --stamp: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  }
+
+  [data-tone='velvet'] {
+    --ground: var(--color-velvet);
+    --ink: var(--color-ivory);
+    --ink-soft: #d3cbb9;
+    --accent: var(--color-gold-soft);
+    --rule: color-mix(in srgb, var(--color-gold-soft) 36%, transparent);
+    --rule-soft: color-mix(in srgb, var(--color-ivory) 16%, transparent);
+    --mount: var(--color-velvet-deep);
+    --tick: color-mix(in srgb, var(--color-gold-soft) 55%, transparent);
+    --stamp: color-mix(in srgb, var(--color-gold-soft) 14%, transparent);
+  }
+
+  html {
+    background-color: var(--color-noir);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 0.5rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+    font-weight: 400;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption,
+  dd {
+    text-wrap: pretty;
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-noir);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Anchored sections clear the fixed header. */
+  [id] {
+    scroll-margin-top: var(--header-h);
+  }
+
+  dialog {
+    max-width: none;
+    max-height: none;
+    color: inherit;
+  }
+
+  dialog::backdrop {
+    background: rgb(20 17 15 / 0.82);
+  }
+
+  /* Search fields: no browser chrome, the design supplies its own clear control. */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

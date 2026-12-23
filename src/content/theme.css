@@ -1,0 +1,48 @@
+/*
+ * BRAND THEME
+ * ---------------------------------------------------------------------------
+ * The one stylesheet to edit when the site is rebranded for another café:
+ * colours, typefaces and the motion curves. Everything else reads from these.
+ *
+ * Contrast notes (WCAG): ivory on noir 15.5:1, ivory on walnut 12.4:1,
+ * ivory on velvet 7.3:1, gold on noir 8:1, brass on ivory 5.1:1,
+ * cherry on ivory 5.5:1. Gold is never used for text on ivory (1.9:1).
+ */
+@theme {
+  /* Only brand colours exist; Tailwind's default palette is switched off. */
+  --color-*: initial;
+  --color-noir: #14110f;
+  --color-noir-raised: #1d1814;
+  --color-walnut: #32231d;
+  --color-walnut-deep: #271b16;
+  --color-gold: #c5a46d;
+  --color-gold-soft: #d8c194;
+  --color-brass: #7a5c30;
+  --color-ivory: #f1e8d9;
+  --color-ivory-dim: #b9af9f;
+  --color-paper: #e6dbc8;
+  --color-paper-deep: #d9ccb4;
+  --color-ink: #14110f;
+  --color-ink-soft: #5c4d42;
+  --color-olive: #727963;
+  --color-velvet: #3f4534;
+  --color-velvet-deep: #353a2c;
+  --color-cherry: #8c4a3c;
+
+  /* Typefaces (self-hosted, see src/styles/fonts.css). */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope Fallback', Arial, 'Helvetica Neue', system-ui, sans-serif;
+
+  /* Motion. */
+  --ease-lift: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-develop: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-rule: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* No rounded corners, no shadows: square, flat, printed. */
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}

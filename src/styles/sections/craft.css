@@ -1,0 +1,199 @@
+﻿@layer components {
+  /* ---- without the pin: six captioned plates in a grid */
+
+  .craft {
+    padding-block: var(--section-y);
+  }
+
+  .craft__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .craft__strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem var(--gutter);
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .craft__text {
+    margin-top: 1rem;
+  }
+
+  .craft__name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+    line-height: 1.2;
+  }
+
+  .craft__num {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .craft__sentence {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .craft__progress {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .craft__strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- with the pin: a strip that opens one plate at a time as the page scrolls
+     (the same condition is written in src/features/craft/Craft.tsx) */
+
+  @media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+    .js .craft {
+      height: 300vh;
+      padding-block: 0;
+    }
+
+    .js .craft__stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      height: 100vh;
+      padding-top: var(--header-h);
+      overflow: clip;
+    }
+
+    .js .craft__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--gutter);
+      max-width: none;
+    }
+
+    .js .craft__head .t-h2 {
+      font-size: clamp(2.25rem, 0.8rem + 3.2vw, 4rem);
+    }
+
+    .js .craft__head .t-lede {
+      justify-self: end;
+      max-width: 24rem;
+      padding-bottom: 0.4em;
+    }
+
+    .js .craft__reel {
+      --text-h: clamp(5rem, 12vh, 7rem);
+      position: relative;
+      margin-top: clamp(1.5rem, 4vh, 3rem);
+      /* room beneath for the progress line and the sentence that belongs to the open plate */
+      padding-bottom: calc(var(--text-h) + 3.5rem);
+    }
+
+    .js .craft__strip {
+      display: flex;
+      gap: var(--gutter);
+      margin-top: 0;
+    }
+
+    .js .craft__step {
+      flex: 1 1 0;
+      min-width: 0;
+      transition: flex-grow 1s var(--ease-develop);
+    }
+
+    .js .craft__step[data-active] {
+      flex-grow: 3.4;
+    }
+
+    .js .craft__plate .plate__mount {
+      aspect-ratio: auto;
+      height: clamp(15rem, 44vh, 30rem);
+    }
+
+    .js .craft__plate {
+      opacity: 0.34;
+      transition: opacity 0.8s var(--ease-settle);
+    }
+
+    .js .craft__step[data-active] .craft__plate {
+      opacity: 1;
+    }
+
+    .js .craft__plate .plate__drawing svg {
+      width: min(56%, 11rem);
+    }
+
+    .js .craft__text {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: baseline;
+      gap: var(--gutter);
+      height: var(--text-h);
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(0.5rem);
+      transition:
+        opacity 0.5s var(--ease-settle),
+        transform 0.5s var(--ease-settle),
+        visibility 0s linear 0.5s;
+    }
+
+    .js .craft__step[data-active] .craft__text {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 0.6s var(--ease-settle) 0.15s,
+        transform 0.6s var(--ease-settle) 0.15s,
+        visibility 0s;
+    }
+
+    .js .craft__name {
+      font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    }
+
+    .js .craft__num {
+      font-size: 0.9375rem;
+    }
+
+    .js .craft__sentence {
+      margin: 0;
+      max-width: 34rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.375rem, 1rem + 1.3vw, 2rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .js .craft__progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 calc(var(--text-h) + 1.75rem) 0;
+      height: 1px;
+      background-color: var(--rule-soft);
+    }
+
+    .js .craft__progress span {
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+  }
+}

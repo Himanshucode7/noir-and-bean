@@ -1,0 +1,495 @@
+﻿/*
+ * THE CARTE
+ * The menu explorer, shared by the home page ("browse": one category at a time)
+ * and the /menu page ("page": everything on one sheet).
+ */
+@layer components {
+  .carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  /* ------------------------------------------------------------ controls */
+
+  .carte__controls {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .carte__search {
+    position: relative;
+  }
+
+  .carte__search .field-input {
+    padding-left: 1.875rem;
+    padding-right: 2.25rem;
+  }
+
+  .carte__search-icon {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+
+  .carte__search-clear {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .carte__diet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .carte__check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .carte__check input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .carte__box {
+    position: relative;
+    flex: none;
+    width: 1.0625rem;
+    height: 1.0625rem;
+    border: 1px solid var(--ink);
+    transition: background-color 0.2s var(--ease-settle);
+  }
+
+  .carte__box::after {
+    content: '';
+    position: absolute;
+    left: 0.3125rem;
+    top: 0.0625rem;
+    width: 0.3125rem;
+    height: 0.625rem;
+    border: solid var(--ground);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 42deg;
+    opacity: 0;
+  }
+
+  .carte__check input:checked + .carte__box {
+    background-color: var(--ink);
+  }
+
+  .carte__check input:checked + .carte__box::after {
+    opacity: 1;
+  }
+
+  .carte__check input:focus-visible + .carte__box {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---- the index of categories: a row to swipe on small screens, a column on wide ones */
+
+  .carte__index {
+    margin-inline: calc(var(--margin) * -1);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block: 1px solid var(--rule);
+  }
+
+  .carte__index::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carte__index ul {
+    display: flex;
+    gap: 1.75rem;
+    width: max-content;
+    padding-inline: var(--margin);
+  }
+
+  .carte__index button,
+  .carte__index a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink-soft);
+    transition: color 0.25s var(--ease-settle);
+  }
+
+  .carte__index button[aria-current],
+  .carte__index a:hover,
+  .carte__index button:hover {
+    color: var(--ink);
+  }
+
+  .carte__index button[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background-color: var(--accent);
+  }
+
+  .carte__index a[aria-disabled='true'] {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .carte__full {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  /* ------------------------------------------------------------ dishes */
+
+  .carte__body {
+    min-width: 0;
+  }
+
+  .carte__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .carte__summary button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+  }
+
+  .carte__category + .carte__category {
+    margin-top: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+  }
+
+  .carte__category-head {
+    display: grid;
+    gap: 0.375rem;
+    padding-bottom: 1.125rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .dish {
+    padding-block: 1.0625rem 1.125rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  /*
+   * The dotted leader runs from the last word of the name to the price, on the name's last
+   * line, as on a printed menu. One dotted rule sits under the whole row at that line; the
+   * words and the price are set on the paper colour, so the dots show only between them.
+   */
+  .dish__top {
+    position: relative;
+    display: flex;
+    align-items: last baseline;
+  }
+
+  .dish__top::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.65rem;
+    border-bottom: 1px dotted color-mix(in srgb, var(--ink) 38%, transparent);
+  }
+
+  .dish__top:has(.diet)::before {
+    left: 1.375rem;
+  }
+
+  .dish__name {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3125rem;
+    line-height: 1.22;
+  }
+
+  .dish__words {
+    position: relative;
+    padding-right: 0.4em;
+    background-color: var(--ground);
+  }
+
+  /* The diet mark hangs in front of the name: a second line starts under the name, not the mark. */
+  .dish__name:has(> .diet) {
+    padding-left: 1.375rem;
+    text-indent: -1.375rem;
+  }
+
+  .dish__name .diet {
+    margin-right: 0.5625rem;
+    vertical-align: baseline;
+    translate: 0 0.03em;
+  }
+
+  .dish__name mark {
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .dish__price {
+    flex: none;
+    padding-left: 0.75rem;
+    background-color: var(--ground);
+    font-size: 1rem;
+  }
+
+  .dish__desc {
+    margin-top: 0.3125rem;
+    max-width: 36rem;
+    padding-right: 3rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .dish__tag {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .dish__contains {
+    font-size: 0.8125rem;
+  }
+
+  .carte__empty {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 2.5rem;
+    border-block: 1px solid var(--rule);
+    max-width: 34rem;
+  }
+
+  .carte__notes {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 2.5rem;
+    max-width: 36rem;
+    color: var(--ink-soft);
+  }
+
+  .carte__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .carte__key > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .carte__demo {
+    margin-top: 0.75rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  /* ------------------------------------------------------------ this season */
+
+  .season {
+    padding: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  }
+
+  .season__plate {
+    margin-bottom: 1.75rem;
+  }
+
+  .season__intro {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .season__list {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .season__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .season__item h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  .season__item p {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .season__item .t-price {
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
+
+  /* ------------------------------------------------------------ home page section */
+
+  .menu__rule {
+    background-color: var(--ink);
+  }
+
+  .menu__inner {
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-bottom: var(--section-y);
+  }
+
+  .menu__intro {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ------------------------------------------------------------ wide screens */
+
+  @media (min-width: 1024px) {
+    .carte {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .carte__panel {
+      grid-column: 1 / span 3;
+      align-self: stretch;
+    }
+
+    .carte__controls {
+      position: sticky;
+      top: calc(var(--header-h) + 1.75rem);
+      max-height: calc(100svh - var(--header-h) - 3rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 0.25rem;
+    }
+
+    .carte--page .carte__controls {
+      top: 1.75rem;
+      max-height: calc(100svh - 3.5rem);
+    }
+
+    .carte__body {
+      grid-column: 5 / span 8;
+    }
+
+    .carte__diet {
+      display: grid;
+      gap: 0;
+    }
+
+    .carte__index {
+      margin-inline: 0;
+      overflow: visible;
+      border: 0;
+    }
+
+    .carte__index ul {
+      display: grid;
+      gap: 0;
+      width: auto;
+      padding: 0;
+    }
+
+    .carte__index button,
+    .carte__index a {
+      min-height: 2.25rem;
+      padding-left: 0;
+      transition:
+        color 0.25s var(--ease-settle),
+        padding-left 0.35s var(--ease-settle);
+    }
+
+    .carte__index button[aria-current] {
+      padding-left: 2rem;
+      font-weight: 600;
+    }
+
+    .carte__index button[aria-current]::after {
+      inset: 50% auto auto 0;
+      width: 1.375rem;
+      height: 1px;
+    }
+
+    .carte .season {
+      grid-column: 5 / span 8;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .carte--browse .carte__body {
+      grid-column: 5 / span 5;
+    }
+
+    .carte--page .carte__body {
+      grid-column: 5 / span 7;
+    }
+
+    /* The seasonal card hangs over the rule that opens the section, like a card clipped to a menu. */
+    .carte .season {
+      grid-column: 10 / span 3;
+      margin-top: calc((clamp(3rem, 2rem + 4vw, 6rem) + 3.5rem) * -1);
+    }
+  }
+}

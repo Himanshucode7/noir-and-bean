@@ -1,0 +1,331 @@
+@layer components {
+  /* ------------------------------------------------------------ wordmark */
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .wordmark__amp {
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-gold);
+    margin-inline: -0.04em 0.1em;
+    text-transform: none;
+  }
+
+  /* ------------------------------------------------------------ masthead */
+
+  .masthead {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    color: var(--color-ivory);
+    --accent: var(--color-gold);
+    --ink: var(--color-ivory);
+    --ground: var(--color-noir);
+    transition: background-color 0.5s var(--ease-settle);
+  }
+
+  .masthead::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--color-gold) 26%, transparent);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-settle);
+  }
+
+  .masthead[data-solid] {
+    background-color: var(--color-noir);
+  }
+
+  .masthead[data-solid]::after {
+    opacity: 1;
+  }
+
+  .masthead__bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--header-h);
+  }
+
+  .masthead__home {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .masthead__running {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-gold);
+    opacity: 0;
+    transform: translateY(0.25rem);
+    transition:
+      opacity 0.4s var(--ease-settle),
+      transform 0.4s var(--ease-settle);
+  }
+
+  .masthead__running[data-show] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .masthead__nav {
+    display: none;
+  }
+
+  .masthead__nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 0.2rem + 1.5vw, 2.25rem);
+  }
+
+  .masthead__nav a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: color 0.25s var(--ease-settle);
+  }
+
+  .masthead__nav a[aria-current] {
+    color: var(--color-gold);
+  }
+
+  .masthead__actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  .masthead__reserve {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .masthead__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.125rem;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+    text-decoration-color: color-mix(in srgb, var(--color-gold) 70%, transparent);
+  }
+
+  @media (min-width: 768px) {
+    .masthead__reserve {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .masthead__running,
+    .masthead__toggle {
+      display: none;
+    }
+
+    .masthead__nav {
+      display: block;
+      margin-left: auto;
+    }
+
+    .masthead__actions {
+      margin-left: clamp(0.5rem, 1.2vw, 1.5rem);
+    }
+  }
+
+  /* ------------------------------------------------------------ contents (full-screen navigation) */
+
+  .contents {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .contents::backdrop {
+    background: var(--color-noir);
+  }
+
+  .contents__inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .contents[open] .contents__inner {
+    animation: contents-in 0.5s var(--ease-settle) both;
+  }
+
+  @keyframes contents-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .contents__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+
+  .contents__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .contents__nav {
+    align-self: center;
+    padding-block: 1.5rem;
+  }
+
+  .contents__nav ol {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .contents__nav a {
+    display: block;
+    padding-block: 0.375rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.125rem, 1.2rem + 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    transition: color 0.25s var(--ease-settle);
+  }
+
+  .contents__nav a[aria-current] {
+    color: var(--color-gold);
+    font-style: italic;
+  }
+
+  @media (hover: hover) {
+    .contents__nav a:hover {
+      color: var(--color-gold);
+    }
+  }
+
+  .contents__foot {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 1rem;
+  }
+
+  .contents__hours dl {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .contents__hours dl > div {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    max-width: 22rem;
+  }
+
+  @media (min-width: 640px) {
+    .contents__foot {
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ phone shortcut bar */
+
+  .shortcuts {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--color-noir);
+    color: var(--color-ivory);
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 34%, transparent);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition:
+      transform 0.45s var(--ease-settle),
+      visibility 0s linear 0.45s;
+  }
+
+  .shortcuts[data-visible] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 0.45s var(--ease-settle),
+      visibility 0s;
+  }
+
+  .shortcuts a {
+    display: grid;
+    place-items: center;
+    min-height: 3.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .shortcuts a + a {
+    border-left: 1px solid color-mix(in srgb, var(--color-gold) 26%, transparent);
+  }
+
+  .shortcuts__reserve {
+    background-color: var(--color-gold);
+    color: var(--color-noir);
+  }
+
+  @media (min-width: 768px) {
+    .shortcuts {
+      display: none;
+    }
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+}

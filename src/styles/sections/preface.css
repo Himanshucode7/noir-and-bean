@@ -1,0 +1,57 @@
+﻿@layer components {
+  .preface__title {
+    font-size: clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    max-width: 9.5em;
+  }
+
+  .preface__grid {
+    margin-top: clamp(3rem, 2rem + 5vw, 7rem);
+    row-gap: 3rem;
+    align-items: end;
+  }
+
+  .preface__plate {
+    grid-column: 1 / span 8;
+    max-width: 25rem;
+  }
+
+  .preface__text {
+    grid-column: 1 / -1;
+  }
+
+  .preface__more {
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+  }
+
+  .preface__statement {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    color: var(--accent);
+  }
+
+  @media (min-width: 768px) {
+    .preface__plate {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      max-width: none;
+    }
+
+    .preface__text {
+      grid-column: 7 / span 6;
+      grid-row: 1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .preface__plate {
+      grid-column: 2 / span 4;
+    }
+
+    .preface__text {
+      grid-column: 7 / span 5;
+    }
+  }
+}

@@ -1,0 +1,448 @@
+﻿@layer components {
+  .visit__spread {
+    display: grid;
+    gap: clamp(4rem, 3rem + 4vw, 6rem);
+  }
+
+  .visit__info {
+    display: grid;
+    gap: 2.75rem;
+    align-content: start;
+  }
+
+  .visit__block {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .visit__label {
+    color: var(--accent);
+  }
+
+  .visit__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1.375rem;
+  }
+
+  .visit__hours {
+    width: 100%;
+    max-width: 28rem;
+    border-collapse: collapse;
+  }
+
+  .visit__hours th,
+  .visit__hours td {
+    padding-block: 0.4375rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    vertical-align: baseline;
+  }
+
+  .visit__hours th {
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .visit__hours td {
+    text-align: right;
+    color: var(--ink-soft);
+  }
+
+  .visit__hours tr[data-today] th,
+  .visit__hours tr[data-today] td {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .visit__today {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .visit__address {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .visit__note {
+    max-width: 32rem;
+    color: var(--ink-soft);
+  }
+
+  .visit__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    justify-self: start;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .visit__facts {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .visit__facts > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .visit__facts dt {
+    font-weight: 600;
+  }
+
+  .visit__facts dd {
+    color: var(--ink-soft);
+  }
+
+  .visit__links li + li {
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .visit__links a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.875rem;
+  }
+
+  .visit__link-label {
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------ the booking slip */
+
+  .slip {
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    margin-inline: calc(var(--margin) * -0.5);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .slip__head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .slip__form {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  /* Holds the form's place while its code loads (only seen in development). */
+  .slip__loading {
+    min-height: 52rem;
+  }
+
+  .slip__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .slip__days {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    margin-inline: calc(clamp(1.5rem, 1rem + 3vw, 3.5rem) * -1);
+    padding-inline: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    padding-block: 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    scrollbar-width: none;
+  }
+
+  .slip__days::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slip__days-wait {
+    height: 5.25rem;
+  }
+
+  .slip__day {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .slip__day input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .slip__day-face {
+    display: grid;
+    justify-items: center;
+    gap: 0.125rem;
+    width: 4.25rem;
+    padding: 0.625rem 0 0.6875rem;
+    border: 1px solid var(--rule);
+    transition:
+      background-color 0.2s var(--ease-settle),
+      border-color 0.2s var(--ease-settle),
+      color 0.2s var(--ease-settle);
+  }
+
+  .slip__day-week,
+  .slip__day-month {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .slip__day-month {
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .slip__day-date {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.625rem;
+    line-height: 1.05;
+    font-variant-numeric: lining-nums;
+  }
+
+  .slip__day input:checked + .slip__day-face {
+    background-color: var(--color-walnut);
+    border-color: var(--color-walnut);
+    color: var(--color-ivory);
+  }
+
+  .slip__day input:checked + .slip__day-face .slip__day-month {
+    color: var(--color-gold-soft);
+  }
+
+  .slip__day input:focus-visible + .slip__day-face {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .slip__day[data-full] .slip__day-face {
+    opacity: 0.35;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  .slip__day[data-full] input {
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    .slip__day:not([data-full]) input:not(:checked):hover + .slip__day-face {
+      border-color: var(--ink);
+    }
+  }
+
+  .slip__other {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .slip__other label {
+    flex: none;
+    color: var(--ink-soft);
+  }
+
+  .slip__other .field-input {
+    width: auto;
+    min-width: 10.5rem;
+    min-height: 2.75rem;
+  }
+
+  .slip__pair {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .slip__field {
+    min-width: 0;
+  }
+
+  .slip__select {
+    appearance: none;
+    padding-right: 1.75rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.6875rem) 52%,
+      calc(100% - 0.375rem) 52%;
+    background-size:
+      0.3125rem 0.3125rem,
+      0.3125rem 0.3125rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .slip__select:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .slip__stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  .slip__stepper button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+  }
+
+  .slip__stepper button:disabled {
+    opacity: 0.3;
+  }
+
+  .slip__count {
+    font-size: 1rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .slip__optional {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .slip__submit {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .slip__submit .btn {
+    width: 100%;
+  }
+
+  .slip__demo {
+    color: var(--ink-soft);
+  }
+
+  /* ---- after sending */
+
+  .slip__done {
+    display: grid;
+    gap: 1.25rem;
+    outline: none;
+  }
+
+  .slip__done-kicker {
+    font-size: 1.375rem;
+  }
+
+  .slip__sentence {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .slip__handoff {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .slip__handoff-head {
+    margin-top: 0.5rem;
+  }
+
+  .slip__message {
+    margin: 0;
+    padding: 1rem 1.125rem;
+    background-color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .slip__done-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .slip__again {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 640px) {
+    .slip {
+      margin-inline: 0;
+    }
+
+    .slip__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem var(--gutter);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .visit__spread {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .visit__info {
+      grid-column: 1 / span 5;
+    }
+
+    .slip {
+      grid-column: 7 / span 6;
+      margin-top: clamp(0rem, 4vw, 4rem);
+    }
+  }
+
+  /* The button and the demo note share a line wherever the slip is wide enough for both:
+     full width on tablets, and beside the visit details from 1280px. */
+  @media (min-width: 640px) and (max-width: 1023.98px), (min-width: 1280px) {
+    .slip__submit {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .slip__submit .btn {
+      width: auto;
+    }
+  }
+}

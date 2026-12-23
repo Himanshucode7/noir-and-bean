@@ -1,0 +1,213 @@
+﻿@layer components {
+  .space__head {
+    row-gap: 1.25rem;
+    align-items: end;
+  }
+
+  .space__head .t-h2,
+  .space__head .t-lede {
+    grid-column: 1 / -1;
+  }
+
+  /* ---- phones: a stack — one full plate, then two halves, and again */
+
+  .space__rail {
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    padding-inline: var(--margin);
+  }
+
+  .space__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem var(--gutter);
+  }
+
+  .space__item:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 767.98px) {
+    /* The two halves share one shape so their captions line up. */
+    .space__item:not(:nth-child(3n + 1)) .plate {
+      --ratio: 4 / 5 !important;
+    }
+  }
+
+  .space__controls {
+    display: none;
+  }
+
+  /* ---- from tablets up: one row, one height, natural widths */
+
+  @media (min-width: 768px) {
+    .space__head .t-h2 {
+      grid-column: 1 / span 7;
+    }
+
+    .space__head .t-lede {
+      grid-column: 9 / span 4;
+      padding-bottom: 0.5em;
+    }
+
+    .space__rail {
+      --h: clamp(17rem, 56vh, 32rem);
+      padding-inline: 0;
+      /* room for the crop marks of empty plates and for focus rings */
+      padding-block: 1.25rem 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .space__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .space__rail:active {
+      cursor: grabbing;
+    }
+
+    .space__track {
+      display: flex;
+      gap: var(--gutter);
+      width: max-content;
+      /* starts on the page margin, and keeps it once the sheet reaches its maximum width */
+      padding-inline: max(var(--margin), calc((100vw - var(--sheet)) / 2 + var(--margin)));
+    }
+
+    .space__item,
+    .space__item:nth-child(3n + 1) {
+      flex: none;
+      width: calc(var(--h) * var(--rv));
+    }
+
+    .space__item .plate__button {
+      cursor: inherit;
+    }
+
+    .space__controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .space__controls button {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid var(--ink);
+      background: none;
+      transition:
+        background-color 0.25s var(--ease-settle),
+        color 0.25s var(--ease-settle),
+        opacity 0.25s var(--ease-settle);
+    }
+
+    .space__controls button:disabled {
+      opacity: 0.3;
+    }
+  }
+
+  @media (min-width: 768px) and (hover: hover) {
+    .space__controls button:not(:disabled):hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+  }
+
+  /* ------------------------------------------------------------ lightbox */
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(20 17 15 / 0.96);
+  }
+
+  .lightbox__inner {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    background: transparent;
+  }
+
+  .lightbox[open] .lightbox__inner {
+    animation: lightbox-in 0.45s var(--ease-settle) both;
+  }
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .lightbox__figure {
+    position: relative;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 3rem) clamp(0rem, 3vw, 3rem) 0;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .lightbox__figure picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: lightbox-in 0.5s var(--ease-settle) both;
+  }
+
+  .lightbox__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .lightbox__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .lightbox__count {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .lightbox__controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lightbox__controls button {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 1px solid color-mix(in srgb, var(--color-ivory) 45%, transparent);
+    background: none;
+    transition:
+      background-color 0.25s var(--ease-settle),
+      color 0.25s var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .lightbox__controls button:hover {
+      background-color: var(--color-ivory);
+      color: var(--color-noir);
+    }
+  }
+}

@@ -1,0 +1,301 @@
+@layer components {
+  .cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+    overflow: clip;
+    padding-top: var(--header-h);
+  }
+
+  @media (min-aspect-ratio: 4/5) {
+    .cover {
+      min-height: max(36rem, min(100svh, 64rem));
+    }
+  }
+
+  /* ---- the photograph */
+
+  .cover__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background-color: var(--color-noir);
+  }
+
+  .cover__photo picture,
+  .cover__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover__photo img {
+    object-fit: cover;
+    object-position: 100% 72%;
+    transform-origin: 72% 68%;
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .cover__photo img {
+      object-position: 50% 100%;
+      transform-origin: 50% 78%;
+    }
+  }
+
+  /* Keeps the headline and the header legible wherever the crop lands. Functional, not decorative. */
+  .cover__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(20 17 15 / 0.72) 0, rgb(20 17 15 / 0) 9.5rem),
+      linear-gradient(90deg, rgb(20 17 15 / 0.78) 0%, rgb(20 17 15 / 0.42) 34%, rgb(20 17 15 / 0) 60%),
+      linear-gradient(0deg, rgb(20 17 15 / 0.6) 0, rgb(20 17 15 / 0) 8rem);
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .cover__shade {
+      background:
+        linear-gradient(180deg, rgb(20 17 15 / 0.9) 0, rgb(20 17 15 / 0.55) 34%, rgb(20 17 15 / 0) 58%),
+        linear-gradient(0deg, rgb(20 17 15 / 0.86) 0, rgb(20 17 15 / 0.5) 9rem, rgb(20 17 15 / 0) 17rem);
+    }
+  }
+
+  .cover__veil {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-noir);
+    opacity: 0;
+  }
+
+  /* ---- the words */
+
+  .cover__body {
+    align-self: center;
+    padding-block: clamp(2rem, 6vh, 5rem) clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .cover__title {
+    max-width: 11.5em;
+    margin-left: -0.04em;
+  }
+
+  .cover__line {
+    display: block;
+    overflow: clip;
+    padding-block: 0.1em 0.14em;
+    margin-block: -0.1em -0.14em;
+  }
+
+  .cover__line > span {
+    display: block;
+  }
+
+  .cover__supporting {
+    margin-top: clamp(1.5rem, 3.2vh, 2.5rem);
+    max-width: 29rem;
+    color: var(--color-ivory);
+  }
+
+  .cover__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.75rem, 4vh, 2.75rem);
+  }
+
+  .cover__second {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.01em;
+    text-decoration-color: var(--color-gold);
+  }
+
+  .cover__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .cover__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 500;
+    color: var(--color-ivory);
+  }
+
+  .cover__dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-ivory-dim);
+  }
+
+  .cover__dot[data-open] {
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
+  }
+
+  .cover__caption {
+    color: var(--color-ivory);
+    text-align: right;
+  }
+
+  /* Tall screens: headline up in the quiet wall, the cup below, actions at the foot. */
+  @media (max-aspect-ratio: 4/5) {
+    .cover__body {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      padding-block: clamp(1.5rem, 5svh, 4rem) 1rem;
+    }
+
+    .cover__supporting {
+      margin-top: 1.25rem;
+      max-width: 22rem;
+      font-size: 1rem;
+      color: var(--color-ivory-dim);
+    }
+
+    .cover__actions {
+      margin-top: auto;
+      padding-top: 2rem;
+    }
+
+    .cover__actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .cover__second {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    .cover__foot {
+      justify-content: center;
+    }
+
+    .cover__caption {
+      display: none;
+    }
+  }
+
+  /* Tablets held upright: the same stack, but the actions sit side by side at their own width. */
+  @media (max-aspect-ratio: 4/5) and (min-width: 600px) {
+    .cover__supporting {
+      max-width: 29rem;
+      font-size: 1.125rem;
+    }
+
+    .cover__actions .btn,
+    .cover__second {
+      flex: none;
+    }
+
+    .cover__foot {
+      justify-content: space-between;
+    }
+
+    .cover__caption {
+      display: block;
+    }
+  }
+
+  /* Short, wide phones in landscape: keep the words clear of the cup. */
+  @media (min-aspect-ratio: 4/5) and (max-height: 520px) {
+    .cover__supporting {
+      display: none;
+    }
+  }
+
+  /* ---- the opening
+     Gated by classes the boot script sets in <head>:
+       js        scripting works, so it is safe to start hidden
+       is-ready  display font and photograph are in (or 1.2s passed)
+       is-return already seen this session: no replay
+     A reader who prefers less motion gets the cover as it is, at once. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js:not(.is-return) .cover__line > span {
+      transform: translateY(118%);
+    }
+
+    .js:not(.is-return) .cover [data-intro] {
+      opacity: 0;
+    }
+
+    .js:not(.is-return) .cover__photo img {
+      transform: scale(1.075);
+    }
+
+    .js:not(.is-return) .cover__veil {
+      opacity: 0.5;
+    }
+
+    .js.is-ready:not(.is-return) .cover__line > span {
+      animation: cover-lift 1.35s var(--ease-lift) both;
+      animation-delay: calc(var(--i, 0) * 120ms + 120ms);
+    }
+
+    .js.is-ready:not(.is-return) .cover [data-intro] {
+      animation: cover-settle 1s var(--ease-settle) both;
+      animation-delay: calc(var(--i, 0) * 110ms + 380ms);
+    }
+
+    .js.is-ready:not(.is-return) .cover__photo img {
+      animation: cover-develop 2.6s var(--ease-develop) both;
+    }
+
+    .js.is-ready:not(.is-return) .cover__veil {
+      animation: cover-veil 1.8s var(--ease-settle) both;
+    }
+  }
+
+  @keyframes cover-lift {
+    from {
+      transform: translateY(118%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes cover-settle {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes cover-develop {
+    from {
+      transform: scale(1.075);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes cover-veil {
+    from {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}

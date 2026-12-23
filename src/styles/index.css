@@ -1,0 +1,17 @@
+/*
+ * Tailwind scans only this project's src folder (there is no git repository to guide it).
+ * Brand colours, typefaces and easings come from src/content/theme.css.
+ */
+@import 'tailwindcss' source(none);
+@import '../content/theme.css';
+@import './fonts.css';
+@import './base.css';
+@import './type.css';
+@import './components.css';
+@import './plate.css';
+@import './sections.css';
+@import './menu.css';
+@import './pages.css';
+@import './print.css';
+
+@source '../';

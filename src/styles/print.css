@@ -1,0 +1,80 @@
+﻿/*
+ * Printing the menu (from /menu, or the menu on the home page): black on white,
+ * every category, no controls, no photographs, no navigation.
+ */
+@media print {
+  @page {
+    margin: 14mm 14mm 16mm;
+  }
+
+  html,
+  body,
+  [data-tone] {
+    background: #fff !important;
+    color: #000 !important;
+    --ground: #fff;
+    --ink: #000;
+    --ink-soft: #333;
+    --accent: #000;
+    --rule: #999;
+    --rule-soft: #ccc;
+  }
+
+  .masthead,
+  .shortcuts,
+  .skip-link,
+  .carte__search,
+  .carte__diet,
+  .carte__index,
+  .carte__full,
+  .carte__summary,
+  .menu-page__bar,
+  .colophon,
+  .plate,
+  dialog {
+    display: none !important;
+  }
+
+  .menu-page {
+    padding: 0;
+  }
+
+  .menu-page__title .t-display {
+    font-size: 32pt;
+  }
+
+  .carte,
+  .carte__body {
+    display: block !important;
+  }
+
+  .carte__category {
+    break-inside: auto;
+  }
+
+  .carte__category-head {
+    break-after: avoid;
+  }
+
+  .dish {
+    break-inside: avoid;
+    padding-block: 5pt;
+  }
+
+  .dish__name {
+    font-size: 12pt;
+  }
+
+  .dish__desc {
+    font-size: 9pt;
+  }
+
+  .season {
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

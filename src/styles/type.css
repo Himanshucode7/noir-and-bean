@@ -1,0 +1,112 @@
+/*
+ * TYPE
+ * Cormorant Garamond for display and statements, never under 18px and never lighter than 500 below 28px.
+ * Manrope for text, labels, controls and prices. Roman is structure; italic is the house's own voice.
+ */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 6vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .t-display {
+      font-size: clamp(2.6rem, 12vw, 5.25rem);
+    }
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .t-h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+    line-height: 1.2;
+  }
+
+  /* A complete sentence in the house's voice. */
+  .t-statement {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.375rem);
+    line-height: 1.22;
+  }
+
+  .t-lede {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+    max-width: 34rem;
+  }
+
+  .t-body {
+    max-width: 34rem;
+  }
+
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .t-label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .t-caption {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .t-price {
+    /* Contains its visually hidden "₹" so it can never escape a scrolling row and widen the page. */
+    position: relative;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* The rupee sign sits a little smaller than its figures, as on a printed card. */
+  .t-price .rupee {
+    font-size: 0.8em;
+    margin-right: 0.08em;
+  }
+
+  .ink-soft {
+    color: var(--ink-soft);
+  }
+
+  .ink-accent {
+    color: var(--accent);
+  }
+
+  /* Headings split into lines for the Lift reveal: room for Cormorant's long ascenders and descenders. */
+  .lift-line {
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+}

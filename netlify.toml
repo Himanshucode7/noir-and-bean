@@ -1,0 +1,26 @@
+# Netlify settings for NOIR & BEAN.
+#
+# Connected to a Git repository: set the site's base directory to `noir-and-bean`
+# (the folder holding this file); Netlify then runs the build below and publishes dist/.
+# Manual deploy: run `npm run build` and drag the dist/ folder onto Netlify.
+#
+# Cache and security headers are generated into dist/_headers by the build,
+# so they apply however the site is deployed.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The QR-code menu lives at /menu (the file is menu.html).
+[[redirects]]
+  from = "/menu"
+  to = "/menu.html"
+  status = 200
+
+[[redirects]]
+  from = "/menu/"
+  to = "/menu"
+  status = 301

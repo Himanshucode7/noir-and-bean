@@ -1,0 +1,156 @@
+﻿@layer components {
+  .kitchen {
+    padding-bottom: calc(var(--section-y) * 0.7);
+  }
+
+  .kitchen__spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem var(--gutter);
+    align-items: start;
+  }
+
+  .kitchen__head {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .kitchen__label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: baseline;
+    margin-top: 0.875rem;
+  }
+
+  .kitchen__price {
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
+
+  .kitchen__line {
+    grid-column: 1 / -1;
+    margin-top: 0.125rem;
+    color: var(--ink-soft);
+  }
+
+  .kitchen__more {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  /* ---- phones and tablets: halves, a full plate, two offset plates, halves, a full plate */
+
+  .kitchen__dish--2 {
+    margin-top: 2.5rem;
+  }
+
+  .kitchen__dish--3,
+  .kitchen__dish--4,
+  .kitchen__dish--5,
+  .kitchen__dish--8 {
+    grid-column: 1 / -1;
+  }
+
+  .kitchen__dish--4 {
+    width: 82%;
+    justify-self: end;
+  }
+
+  .kitchen__dish--5 {
+    width: 82%;
+  }
+
+  .kitchen__dish--7 {
+    margin-top: 3.5rem;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .kitchen__spread {
+      row-gap: 4rem;
+    }
+
+    .kitchen__dish--4,
+    .kitchen__dish--5 {
+      width: 70%;
+    }
+  }
+
+  /* ---- wide screens: a twelve-column spread, every dish placed by hand */
+
+  @media (min-width: 1024px) {
+    .kitchen__spread {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: clamp(4rem, 2rem + 5vw, 7.5rem);
+    }
+
+    .kitchen__head {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      align-self: end;
+      margin-bottom: 0;
+      padding-bottom: 3.5rem;
+    }
+
+    .kitchen__dish {
+      width: auto;
+      margin-top: 0;
+      justify-self: stretch;
+    }
+
+    .kitchen__dish--1 {
+      grid-column: 7 / span 3;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .kitchen__dish--2 {
+      grid-column: 10 / span 3;
+      grid-row: 1;
+    }
+
+    .kitchen__dish--3 {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+    }
+
+    .kitchen__dish--4 {
+      grid-column: 8 / span 5;
+      grid-row: 2;
+      margin-top: clamp(5rem, 9vw, 9rem);
+    }
+
+    .kitchen__dish--5 {
+      grid-column: 1 / span 5;
+      grid-row: 3;
+      margin-top: clamp(2rem, 4vw, 4.5rem);
+    }
+
+    .kitchen__dish--6 {
+      grid-column: 7 / span 3;
+      grid-row: 3;
+    }
+
+    .kitchen__dish--7 {
+      grid-column: 10 / span 3;
+      grid-row: 3;
+      align-self: end;
+      margin-bottom: clamp(2rem, 5vw, 5rem);
+    }
+
+    .kitchen__dish--8 {
+      grid-column: 5 / span 6;
+      grid-row: 4;
+    }
+
+    .kitchen__more {
+      grid-column: 1 / span 3;
+      grid-row: 4;
+      align-self: end;
+      padding-bottom: 4.5rem;
+    }
+  }
+}

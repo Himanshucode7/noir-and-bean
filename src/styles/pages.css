@@ -1,0 +1,147 @@
+/* The /menu page and the 404 page. */
+@layer components {
+  /* ------------------------------------------------------------ /menu */
+
+  .menu-page__bar {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .menu-page__bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+  }
+
+  .menu-page__home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+  }
+
+  .menu-page__home svg {
+    color: var(--color-gold);
+    transition: translate 0.3s var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .menu-page__home:hover svg {
+      translate: -0.25rem 0;
+    }
+  }
+
+  .menu-page__status {
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .menu-page {
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) var(--section-y);
+  }
+
+  .menu-page__head {
+    display: grid;
+    gap: 2.5rem;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+
+  .menu-page__title {
+    display: grid;
+    gap: 1.25rem;
+    align-content: end;
+  }
+
+  .menu-page__title .t-display {
+    font-size: clamp(3.25rem, 2rem + 6vw, 7rem);
+  }
+
+  /* On phones the category index stays at the top of the screen through the long list. */
+  @media (max-width: 1023.98px) {
+    .carte--page {
+      row-gap: 1rem;
+    }
+
+    .carte--page .carte__panel,
+    .carte--page .carte__controls {
+      display: contents;
+    }
+
+    .carte--page .carte__index {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background-color: var(--ground);
+    }
+
+    .carte--page .carte__body {
+      margin-top: 1.5rem;
+    }
+
+    .carte--page .carte__category {
+      scroll-margin-top: 4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .menu-page__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+
+    .menu-page__title {
+      grid-column: 1 / span 7;
+    }
+
+    .menu-page__head .season {
+      grid-column: 9 / span 4;
+    }
+
+    .carte--page .carte__category {
+      scroll-margin-top: 2rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ 404 */
+
+  .lost {
+    min-height: 100svh;
+  }
+
+  .lost__inner {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
+    padding-block: 1.25rem 3rem;
+  }
+
+  .lost__home {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 2.75rem;
+  }
+
+  .lost__body {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+
+  .lost__title {
+    max-width: 9em;
+  }
+
+  .lost__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 0.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+}

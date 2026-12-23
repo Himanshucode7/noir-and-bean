@@ -1,0 +1,163 @@
+﻿@layer components {
+  .coffee__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  /* ---- phones and tablets: a row of plates to swipe through */
+
+  .coffee__list {
+    display: flex;
+    gap: var(--gutter);
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    padding-block: 1rem 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+  }
+
+  .coffee__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The row runs to the screen edges, so its focus ring is drawn inside it. */
+  .coffee__list:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .coffee__item {
+    position: relative;
+    flex: 0 0 min(74vw, 21rem);
+    scroll-snap-align: start;
+  }
+
+  .coffee__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: baseline;
+    margin-top: 1.125rem;
+  }
+
+  .coffee__name button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: default;
+  }
+
+  .coffee__price {
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  .coffee__note {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .coffee__more {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .coffee__item {
+      flex-basis: min(38vw, 21rem);
+    }
+  }
+
+  /* ---- wide screens: an index beside one plate that follows the pointer */
+
+  @media (min-width: 1024px) {
+    .coffee__list {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .coffee__item {
+      display: contents;
+    }
+
+    .coffee__plate {
+      grid-column: 9 / span 4;
+      grid-row: 1 / span 8;
+      align-self: start;
+      justify-self: end;
+      position: sticky;
+      top: calc(var(--header-h) + 2.5rem);
+      width: 100%;
+      max-width: calc((100svh - var(--header-h) - 6rem) * 0.6667);
+      opacity: 0;
+      transition: opacity 0.7s var(--ease-settle);
+    }
+
+    .coffee__item[data-active] .coffee__plate {
+      opacity: 1;
+    }
+
+    .coffee__row {
+      grid-column: 1 / span 7;
+      position: relative;
+      margin-top: 0;
+      padding-block: 1.375rem 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .coffee__name {
+      transition: color 0.35s var(--ease-settle);
+    }
+
+    .coffee__name button {
+      cursor: pointer;
+    }
+
+    /* The whole row answers the pointer, not just the words. */
+    .coffee__name button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .coffee__name button:focus-visible {
+      outline: none;
+    }
+
+    .coffee__name button:focus-visible::after {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .coffee__item[data-active] .coffee__name {
+      color: var(--accent);
+    }
+
+    .coffee__price {
+      font-size: 1.0625rem;
+    }
+
+    .coffee__note {
+      margin-top: 0.375rem;
+      font-size: 1rem;
+    }
+  }
+}
